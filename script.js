@@ -6,17 +6,36 @@ const menuBtn = document.getElementById("menu-btn");
 const navMenu = document.getElementById("nav-menu");
 
 menuBtn.addEventListener("click", () => {
-    navMenu.classList.toggle("open");
+
+navMenu.classList.toggle("active");
+
+const icon = menuBtn.querySelector("i");
+
+if (navMenu.classList.contains("active")) {
+    icon.classList.remove("fa-bars");
+    icon.classList.add("fa-xmark");
+} else {
+    icon.classList.remove("fa-xmark");
+    icon.classList.add("fa-bars");
+}
+
+});
+
+// Close menu after clicking a link
+
+document.querySelectorAll("#nav-menu a").forEach(link => {
+
+link.addEventListener("click", () => {
+
+    navMenu.classList.remove("active");
 
     const icon = menuBtn.querySelector("i");
 
-    if (navMenu.classList.contains("open")) {
-        icon.classList.remove("fa-bars");
-        icon.classList.add("fa-xmark");
-    } else {
-        icon.classList.remove("fa-xmark");
-        icon.classList.add("fa-bars");
-    }
+    icon.classList.remove("fa-xmark");
+    icon.classList.add("fa-bars");
+
+});
+
 });
 
 

@@ -933,13 +933,44 @@ body {
 /* NAVBAR */
 
 .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 65px;
     padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
 }
 
 .logo {
-    font-size: 20px;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.menu-btn {
+    display: block;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 8px;
+}
+
+.navbar nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: var(--card);
+    flex-direction: column;
+    gap: 20px;
+}
+
+.navbar nav.active {
+    display: flex;
 }
 
 /* GENERAL SECTIONS */
@@ -1011,9 +1042,11 @@ body {
 /* CODE ILLUSTRATION */
 
 .hero-visual {
-    padding: 45px 0;
-    overflow: hidden;
+    padding: 55px 8px;
+    overflow: visible;
     box-sizing: border-box;
+    min-height: 380px;
+    position: relative;
 }
 
 .code-window {
@@ -1021,45 +1054,25 @@ body {
     max-width: 100%;
     transform: none;
     box-sizing: border-box;
+    position: relative;
+    z-index: 1;
 }
-
-.code-body {
-    width: 100%;
-    max-width: 100%;
-    padding: 18px 12px;
-    font-size: 10px;
-    overflow-x: auto;
-    box-sizing: border-box;
-}
-
-.indent {
-    padding-left: 10px;
-}
-
-.indent-2 {
-    padding-left: 20px;
-}
-
-.indent-3 {
-    padding-left: 30px;
-}
-
-/* FLOATING CARDS */
 
 .floating-card {
-    max-width: calc(100% - 10px);
+    max-width: calc(100% - 16px);
     box-sizing: border-box;
+    z-index: 2;
 }
 
 .card-one {
-    top: 0;
-    right: 0;
+    top: 5px;
+    right: 5px;
     left: auto;
 }
 
 .card-two {
-    bottom: 0;
-    left: 0;
+    bottom: 5px;
+    left: 5px;
     right: auto;
 }
 
