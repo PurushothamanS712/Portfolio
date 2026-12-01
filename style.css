@@ -913,321 +913,282 @@ footer > p {
 
 /* MOBILE */
 
-@media (max-width: 950px) {
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 130px;
-    }
-
-    .hero-visual {
-        margin-top: 30px;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .projects-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-}
-
+/* =================================
+FINAL MOBILE RESPONSIVE FIX
+================================= */
 
 @media (max-width: 700px) {
 
-    .navbar {
-        height: 65px;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .navbar nav {
-        position: absolute;
-
-        top: 65px;
-        left: 5%;
-        right: 5%;
-
-        display: none;
-        flex-direction: column;
-        gap: 0;
-
-        padding: 10px;
-
-        border: 1px solid var(--border);
-        border-radius: 12px;
-
-        background: rgba(8,10,17,.97);
-        backdrop-filter: blur(20px);
-    }
-
-    .navbar nav.open {
-        display: flex;
-    }
-
-    .navbar nav a {
-        padding: 13px;
-    }
-
-    .section {
-        padding: 80px 0;
-    }
-
-    .hero h1 {
-        font-size: 55px;
-        letter-spacing: -3px;
-    }
-
-    .hero h2 {
-        font-size: 28px;
-    }
-
-    .code-window {
-        transform: none;
-    }
-
-    .card-one {
-        right: -5px;
-        top: 25px;
-    }
-
-    .card-two {
-        left: -5px;
-        bottom: 20px;
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .skills-grid,
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-box {
-        padding: 35px 25px;
-    }
-
-    .contact-symbol {
-        display: none;
-    }
-
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
-
-@media (max-width: 450px) {
-
-    .hero-buttons {
-        flex-direction: column;
-    }
-
-    .btn {
-        justify-content: center;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .code-body {
-        padding: 18px;
-        font-size: 10px;
-    }
-
-    .indent {
-        padding-left: 10px;
-    }
-
-    .indent-2 {
-        padding-left: 20px;
-    }
-
-    .indent-3 {
-        padding-left: 30px;
-    }
-
+* {
+    min-width: 0;
 }
 
+/* NAVBAR */
 
+.navbar {
+    width: 100%;
+    height: 65px;
+    padding: 0 20px;
+}
 
+.logo {
+    font-size: 20px;
+}
 
-/* MOBILE RESPONSIVE FINAL FIX */
+/* GENERAL SECTIONS */
 
-@media (max-width: 700px) {
+.section {
+    width: calc(100% - 40px);
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 75px 0;
+}
 
-    html,
-    body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: clip;
-    }
+/* HERO */
 
-    .section {
-        width: calc(100% - 40px);
-        max-width: 100%;
-        margin-left: auto;
-        margin-right: auto;
-        min-width: 0;
-    }
+.hero {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+    padding-top: 120px;
+}
 
-    /* HERO */
+.hero-content,
+.hero-visual {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
 
-    .hero {
-        width: 100%;
-        min-width: 0;
-        gap: 35px;
-    }
+.hero h1 {
+    font-size: clamp(38px, 10vw, 55px);
+    letter-spacing: -3px;
+    overflow-wrap: anywhere;
+}
 
-    .hero > * {
-        min-width: 0;
-    }
+.hero h2 {
+    font-size: clamp(25px, 7vw, 32px);
+}
 
-    .hero h1,
-    .hero h2 {
-        overflow-wrap: break-word;
-    }
+.hero-text {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
 
-    .hero-text {
-        max-width: 100%;
-    }
+/* HERO BUTTONS */
 
-    .hero-buttons {
-        width: 100%;
-        min-width: 0;
-    }
+.hero-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
 
-    .hero-buttons .btn {
-        max-width: 100%;
-        min-width: 0;
-    }
+.hero-buttons .btn {
+    width: 100%;
+    max-width: 100%;
+    min-height: 54px;
+    justify-content: center;
+    box-sizing: border-box;
+}
 
-    /* HERO CODE ILLUSTRATION */
+/* SOCIAL ICONS */
 
-    .hero-visual {
-        width: 100%;
-        min-width: 0;
-        padding: 30px 5px;
-        overflow: visible;
-    }
+.socials {
+    width: 100%;
+    flex-wrap: wrap;
+}
 
-    .code-window {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        transform: none;
-    }
+/* CODE ILLUSTRATION */
 
-    .code-body {
-        max-width: 100%;
-        overflow-x: auto;
-    }
+.hero-visual {
+    padding: 45px 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
 
-    /* FLOATING CARDS */
+.code-window {
+    width: 100%;
+    max-width: 100%;
+    transform: none;
+    box-sizing: border-box;
+}
 
-    .card-one {
-        right: 5px;
-        top: 5px;
-        max-width: calc(100% - 10px);
-    }
+.code-body {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 12px;
+    font-size: 10px;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
 
-    .card-two {
-        left: 5px;
-        bottom: 5px;
-        max-width: calc(100% - 10px);
-    }
+.indent {
+    padding-left: 10px;
+}
 
-    /* CONTACT */
+.indent-2 {
+    padding-left: 20px;
+}
 
-    .contact-section {
-        width: 100%;
-        padding-bottom: 55px;
-    }
+.indent-3 {
+    padding-left: 30px;
+}
 
-    .contact-box {
-        width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
-        padding: 35px 22px;
-        box-sizing: border-box;
-        border-radius: 20px;
-        min-width: 0;
-    }
+/* FLOATING CARDS */
 
-    .contact-content {
-        width: 100%;
-        min-width: 0;
-    }
+.floating-card {
+    max-width: calc(100% - 10px);
+    box-sizing: border-box;
+}
 
-    .contact-content h2 {
-        max-width: 100%;
-        overflow-wrap: break-word;
-        letter-spacing: -2px;
-    }
+.card-one {
+    top: 0;
+    right: 0;
+    left: auto;
+}
 
-    .contact-content > p:not(.contact-label) {
-        max-width: 100%;
-    }
+.card-two {
+    bottom: 0;
+    left: 0;
+    right: auto;
+}
 
-    .contact-box a {
-        max-width: 100%;
-        box-sizing: border-box;
-    }
+/* ABOUT */
 
-    /* FOOTER */
+.about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+}
 
-    footer {
-        width: 100%;
-        max-width: 100%;
-        padding: 40px 20px 30px;
-        box-sizing: border-box;
-        overflow: hidden;
-    }
+/* SKILLS & PROJECTS */
 
-    footer > * {
-        max-width: 100%;
-    }
+.skills-grid,
+.projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+}
 
-    .footer-socials {
-        justify-content: center;
-        width: 100%;
-    }
+.skill-card,
+.project-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
 
-    .copyright {
-        line-height: 1.8;
-        overflow-wrap: break-word;
-    }
+/* CONTACT */
+
+.contact-section {
+    width: calc(100% - 40px);
+    max-width: 100%;
+    padding-bottom: 55px;
+}
+
+.contact-box {
+    width: 100%;
+    max-width: 100%;
+    padding: 35px 22px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.contact-content {
+    width: 100%;
+    max-width: 100%;
+}
+
+.contact-content h2 {
+    max-width: 100%;
+    font-size: clamp(32px, 8vw, 42px);
+    letter-spacing: -2px;
+    overflow-wrap: break-word;
+}
+
+.contact-content > p:not(.contact-label) {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.contact-actions .btn {
+    flex: 1 1 140px;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.contact-symbol {
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    width: 100%;
+    max-width: 100%;
+    padding: 40px 20px 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.footer-socials {
+    width: 100%;
+    justify-content: center;
+}
+
+.copyright {
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
 }
 
 /* SMALL MOBILE */
 
 @media (max-width: 450px) {
 
-    .section {
-        width: calc(100% - 36px);
-    }
+.section {
+    width: calc(100% - 36px);
+}
 
-    .hero-buttons {
-        flex-direction: column;
-        align-items: stretch;
-    }
+.hero {
+    width: calc(100% - 36px);
+}
 
-    .hero-buttons .btn {
-        width: 100%;
-        min-height: 52px;
-    }
+.hero-buttons .btn {
+    width: 100%;
+    min-height: 54px;
+}
 
-    .contact-box {
-        padding: 30px 18px;
-    }
+.contact-section {
+    width: calc(100% - 36px);
+}
 
-    .contact-content h2 {
-        font-size: 34px;
-    }
+.contact-box {
+    padding: 30px 18px;
+}
+
+.contact-actions {
+    flex-direction: column;
+}
+
+.contact-actions .btn {
+    width: 100%;
+    flex: none;
+}
 
 }
