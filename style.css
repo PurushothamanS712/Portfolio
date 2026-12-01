@@ -1024,11 +1024,18 @@ footer > p {
 @media (max-width: 450px) {
 
     .hero-buttons {
+        display: flex;
         flex-direction: column;
+        width: 100%;
+        gap: 14px;
     }
 
-    .btn {
+    .hero-buttons .btn {
+        width: 100%;
+        min-height: 50px;
         justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
     }
 
     .stats-grid {
